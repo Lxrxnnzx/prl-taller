@@ -1,5 +1,5 @@
 /* Contenido de la app. Editar aquí: riesgos, preguntas, guía, puestos, RCP. */
-var PIN = '111';
+var PIN = '1234';
 
 var MODS = [
   ['panel','Panel','M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z'],
