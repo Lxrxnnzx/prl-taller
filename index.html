@@ -1,145 +1,28 @@
 <!DOCTYPE html>
-<!-- PRL taller · app formativa de prevención de riesgos laborales -->
-<html data-host-mode="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>Object.defineProperty(document, "cookie", {get: function() { return ""; },set: function() {},configurable: false});</script><script type="module">(async()=>{if(typeof FileSystemFileHandle!=="undefined"&&"createWritable"in FileSystemFileHandle.prototype)return;if(!navigator.storage?.getDirectory)return;try{const{createWorker}=await import("https://esm.sh/opfs-worker@1.3.1");const w=await createWorker();class W{constructor(p){this.p=p;this.c=[];this.x=false}write(d){if(this.x)throw new DOMException("closed","InvalidStateError");if(typeof d==="object"&&"type"in d&&!(d instanceof Blob)&&!(d instanceof ArrayBuffer)){if(d.type==="write")this.c.push(d.data);else if(d.type==="truncate")this.c=[];return}this.c.push(d)}async close(){if(this.x)return;const b=new Blob(this.c);await w.writeFile(this.p,new Uint8Array(await b.arrayBuffer()));this.x=true;this.c=[]}abort(){this.x=true;this.c=[]}}const pF=(h,p)=>new Proxy(h,{get:(t,k)=>k==="createWritable"?async()=>new W(p):typeof t[k]==="function"?t[k].bind(t):t[k]});const pD=(h,p)=>new Proxy(h,{get:(t,k)=>{if(k==="getFileHandle")return async(n,o)=>pF(await t.getFileHandle(n,o),(p+"/"+n).replace(/[/]+/g,"/"));if(k==="getDirectoryHandle")return async(n,o)=>pD(await t.getDirectoryHandle(n,o),(p+"/"+n).replace(/[/]+/g,"/"));return typeof t[k]==="function"?t[k].bind(t):t[k]}});const og=navigator.storage.getDirectory.bind(navigator.storage);navigator.storage.getDirectory=async function(){return pD(await og.call(this),"/")};}catch(e){console.warn("[OPFS]",e)}})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>:root { --host-bg: rgb(14, 18, 23); --host-fg: rgb(238, 237, 228); --host-fg-muted: rgb(162, 166, 170); --host-card: rgba(255, 255, 255, 0.04); --host-card-fg: rgb(238, 237, 228); --host-input: rgba(255, 255, 255, 0.04); --host-muted: rgba(255, 255, 255, 0.04); --host-border: rgba(255, 255, 255, 0.06); --host-border-hover: rgba(255, 255, 255, 0.12); --host-primary: rgb(18, 92, 161); --host-secondary: rgba(255, 255, 255, 0.04); --host-secondary-fg: rgb(238, 237, 228); --host-success: #22c55e; --host-error: #ef4444; } * { box-sizing: border-box; margin: 0; padding: 0; } :root, html, body { width: 100%; max-width: 100%; height: auto; overflow-x: hidden; overflow-y: visible; background: transparent; font-family: Inter, system-ui, -apple-system, sans-serif; } #sandbox-content { width: 100%; } @media (max-width: 640px) { :where(#sandbox-content svg, #sandbox-content img) { max-width: 100%; height: auto; } } </style></head><body><div id="sandbox-content"><style>
-  :root{
-    --fg: var(--host-fg, #111827);
-    --muted: var(--host-fg-muted, #6b7280);
-    --card: var(--host-card, #ffffff);
-    --line: var(--host-border, #e2e2e2);
-    --line2: var(--host-border-hover, #b9b9b9);
-    --input: var(--host-input, #f6f6f6);
-    --soft: var(--host-muted, #f1f1f1);
-    --acc: #d97706;
-    --acc-soft: rgba(217,119,6,.12);
-    --ok: #15803d;
-    --ok-soft: rgba(21,128,61,.12);
-    --bad: #b91c1c;
-    --bad-soft: rgba(185,28,28,.12);
-    --r: 10px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --fg: var(--host-fg, #f3f4f6);
-      --muted: var(--host-fg-muted, #a1a1aa);
-      --card: var(--host-card, #1b1b1d);
-      --line: var(--host-border, #333338);
-      --line2: var(--host-border-hover, #4b4b52);
-      --input: var(--host-input, #232327);
-      --soft: var(--host-muted, #26262a);
-      --ok: #4ade80; --bad: #f87171; --acc: #f59e0b;
-    }
-  }
-  #app{ color: var(--fg); font-size: 14px; line-height: 1.5; font-family: Inter, system-ui, -apple-system, sans-serif; }
-  #app *{ box-sizing: border-box; }
-  #app .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
-  #app .skip{ position:absolute; left:-9999px; }
-  #app .skip:focus{ left:8px; top:8px; z-index:9; background: var(--card); border:1px solid var(--line); padding:6px 10px; border-radius:6px; }
-  #app :focus-visible{ outline: 2px solid var(--acc); outline-offset: 2px; }
-
-  .shell{ display:grid; grid-template-columns: 186px 1fr; gap: 14px; }
-  @media (max-width: 640px){ .shell{ grid-template-columns: 1fr; } }
-
-  .side{ border-right: 1px solid var(--line); padding-right: 12px; }
-  @media (max-width: 640px){ .side{ border-right:0; border-bottom:1px solid var(--line); padding: 0 0 8px; } }
-  .brand{ display:flex; align-items:center; gap:8px; margin-bottom:12px; }
-  .brand .mark{ width:26px; height:26px; border-radius:6px; background: var(--acc); display:grid; place-items:center; flex:0 0 auto; }
-  .brand b{ font-weight: 600; font-size: 14px; letter-spacing:-.01em; }
-  .brand span{ display:block; font-size: 10px; color: var(--muted); letter-spacing:.04em; text-transform: uppercase; }
-  .nav{ display:flex; flex-direction:column; gap:2px; }
-  @media (max-width: 640px){ .nav{ flex-direction:row; overflow-x:auto; gap:6px; padding-bottom:4px; } }
-  .nav button{ display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:transparent; border:0; color:var(--muted); padding:7px 8px; border-radius:7px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; }
-  .nav button:hover{ background: var(--soft); color: var(--fg); }
-  .nav button[aria-current="page"]{ background: var(--acc-soft); color: var(--fg); font-weight:500; box-shadow: inset 2px 0 0 var(--acc); }
-  .nav svg{ flex:0 0 15px; opacity:.85; }
-  .side .meta{ margin-top:14px; font-size:11px; color:var(--muted); border-top:1px solid var(--line); padding-top:8px; }
-  @media (max-width: 640px){ .side .meta{ display:none; } }
-
-  .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:14px; }
-  .top h1{ font-size:19px; font-weight:600; margin:0; letter-spacing:-.02em; }
-  .top p{ margin:2px 0 0; font-size:12px; color:var(--muted); max-width:44ch; }
-  .chips{ display:flex; gap:6px; flex-wrap:wrap; }
-  .chip{ font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--card); }
-  .chip.warn{ border-color:#d97706; color:#b45309; }
-  .chip.ok{ border-color: var(--ok); color: var(--ok); }
-
-  .card{ background: var(--card); border:1px solid var(--line); border-radius: var(--r); padding:14px; margin-bottom:12px; }
-  .card > h2{ font-size:15px; font-weight:600; margin:0 0 4px; letter-spacing:-.01em; }
-  .card > h2 + p{ margin-top:0; }
-  .grid{ display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); }
-  .grid.two{ grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
-  .muted{ color:var(--muted); font-size:12px; }
-  p{ margin:0 0 8px; }
-  ul{ margin:0 0 8px; padding-left:17px; } li{ margin-bottom:3px; }
-
-  button{ font:inherit; cursor:pointer; border-radius:7px; border:1px solid var(--line); background: var(--soft); color: var(--fg); padding:7px 12px; }
-  button:hover:not(:disabled){ border-color: var(--line2); }
-  button:disabled{ opacity:.55; cursor:default; }
-  button.pri{ background: var(--acc); border-color: var(--acc); color:#171717; font-weight:500; }
-  button.ghost{ background:transparent; }
-  button.sm{ padding:4px 9px; font-size:12px; }
-  .row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .tile{ display:block; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:12px; cursor:pointer; }
-  .tile:hover{ border-color: var(--line2); background: var(--soft); }
-  .tile b{ display:block; font-weight:500; font-size:13px; margin-bottom:2px; }
-  .tile span{ font-size:11px; color:var(--muted); }
-
-  .kpi{ background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:10px 12px; }
-  .kpi b{ display:block; font-size:22px; font-weight:600; letter-spacing:-.03em; line-height:1.15; }
-  .kpi span{ font-size:11px; color:var(--muted); }
-
-  .bar{ height:5px; background: var(--soft); border-radius:999px; overflow:hidden; margin:8px 0; }
-  .bar > i{ display:block; height:100%; width:0; background: var(--ok); transition: width .3s; }
-  .opt{ display:block; width:100%; text-align:left; margin-bottom:6px; background:var(--card); }
-  .opt.good{ border-color: var(--ok); background: var(--ok-soft); }
-  .opt.bad{ border-color: var(--bad); background: var(--bad-soft); }
-  .fb{ font-size:12px; border-left:3px solid var(--line); padding:7px 10px; margin:8px 0; color:var(--muted); }
-  .fb.ok{ border-left-color: var(--ok); } .fb.no{ border-left-color: var(--bad); }
-
-  .item{ display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--line); cursor:pointer; }
-  .item:last-child{ border-bottom:0; }
-  .item input{ width:17px; height:17px; margin-top:2px; accent-color: var(--ok); flex:0 0 auto; }
-  .grp{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:12px 0 2px; }
-
-  input[type=text], input[type=search], input[type=password], textarea, select{ width:100%; font:inherit; font-size:13px; padding:7px 9px; border-radius:7px; background: var(--input); color: var(--fg); border:1px solid var(--line); }
-  textarea{ min-height:56px; resize:vertical; }
-  label.f{ display:block; font-size:11px; color:var(--muted); margin:9px 0 3px; }
-
-  .scene{ background:#ded9cf; border:1px solid var(--line); border-radius: var(--r); overflow:hidden; }
-  .hit{ cursor:pointer; }
-  .hit:hover circle.hz{ fill: rgba(217,119,6,.3); }
-  .pulse{ animation: p 1.1s infinite; }
-  @keyframes p{ 50%{ opacity:.25; } }
-  @media (prefers-reduced-motion: reduce){ .pulse{ animation:none; } }
-
-  .log{ font-size:12px; margin-top:8px; max-height:190px; overflow-y:auto; }
-  .log div{ padding:6px 8px; border-left:3px solid var(--line); margin-bottom:5px; color:var(--muted); }
-  .log div.ok{ border-left-color: var(--ok); color: var(--fg); }
-  .log div.no{ border-left-color: var(--bad); color: var(--fg); }
-
-  .modal{ position:absolute; inset:0; background: rgba(0,0,0,.45); display:none; place-items:center; padding:16px; z-index:20; }
-  .modal.on{ display:grid; }
-  .modal .box{ background: var(--card); border:1px solid var(--line); border-radius: 12px; padding:16px; max-width:560px; width:100%; max-height:78vh; overflow:auto; }
-  #app{ position: relative; }
-  .screen{ display:none; } .screen.on{ display:block; }
-  .mono{ font-family: ui-monospace, Menlo, monospace; font-size:11.5px; }
-  .pill{ display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); margin-right:4px; }
-  .beat{ width:44px; height:44px; border-radius:50%; border:2px solid var(--acc); display:grid; place-items:center; font-weight:600; transition: transform .07s, background .07s; }
-  .beat.on{ background: var(--acc); color:#171717; transform: scale(1.12); }
-</style>
-
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRL taller</title>
+<meta name="description" content="App formativa de prevención de riesgos laborales para aula-taller.">
+<meta name="theme-color" content="#d97706">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
 <div id="app">
-  <h2 class="sr-only">Aplicación de prevención de riesgos laborales para aula-taller con diez módulos, resultados y bitácora de equipo.</h2>
+  <h2 class="sr-only">Aplicación de prevención de riesgos laborales con nueve módulos, resultados y bitácora de equipo.</h2>
   <a href="#main" class="skip">Ir al contenido</a>
 
   <div class="shell">
     <aside class="side">
       <div class="brand">
         <span class="mark" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
         </span>
         <div><b>PRL taller</b><span>v1.0</span></div>
       </div>
-      <nav class="nav" id="nav" aria-label="Módulos"><button data-k="panel" aria-current="page"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path></svg><span>Panel</span></button><button data-k="detecta"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm10 17l-5-5"></path></svg><span>Inspección</span></button><button data-k="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7M18 4l3 3-3 3"></path></svg><span>Checklist</span></button><button data-k="trivial"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 13h.01M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7"></path></svg><span>Trivial</span></button><button data-k="sim"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M5 4h11l-2 4 2 4H5"></path></svg><span>Simulacro</span></button><button data-k="guia"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v15H4zM13 5h7v15h-7"></path></svg><span>Guía</span></button><button data-k="rcp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 3 10 2-5h5"></path></svg><span>RCP</span></button><button data-k="informe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"></path></svg><span>Informe</span></button><button data-k="bitacora"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM8 4v16"></path></svg><span>Bitácora</span></button></nav>
+      <nav class="nav" id="nav" aria-label="Módulos"></nav>
       <div class="meta">
         <div id="sidePct">Progreso global: 0 %</div>
         <div style="margin-top:6px">Uso formativo. No sustituye la evaluación de riesgos del centro.</div>
@@ -153,7 +36,7 @@
           <p id="tSub">Formación práctica en prevención antes de entrar al taller.</p>
         </div>
         <div class="chips">
-          <span class="chip" id="cFecha">17/12/2026 10:05</span>
+          <span class="chip" id="cFecha"></span>
           <span class="chip warn" id="cRiesgo">Riesgos 0/10</span>
         </div>
       </div>
@@ -168,17 +51,17 @@
         <div class="card">
           <h2>Itinerario formativo</h2>
           <p class="muted">Orden recomendado: reconocer, comprobar, repasar normativa, ensayar la evacuación, consultar y documentar.</p>
-          <div class="grid" id="tiles" style="margin-top:8px"><button class="tile"><b>Inspección del taller</b><span>Marca los 10 riesgos</span></button><button class="tile"><b>Checklist</b><span>Antes de encender nada</span></button><button class="tile"><b>Trivial</b><span>Normativa y señales</span></button><button class="tile"><b>Simulacro</b><span>Evacúa sin errores</span></button><button class="tile"><b>Guía por puesto</b><span>Consulta y busca</span></button><button class="tile"><b>RCP básica</b><span>Ritmo y secuencia</span></button><button class="tile"><b>Informe</b><span>Resumen para entregar</span></button><button class="tile"><b>Bitácora</b><span>Registro del equipo</span></button></div>
+          <div class="grid" id="tiles" style="margin-top:8px"></div>
         </div>
         <div class="card">
           <h2>Entrega y puesta en marcha</h2>
-          <p class="muted">Esta app funciona sin instalación y guarda el progreso en el navegador. Para entregarla o publicarla, descarga el archivo y sigue el README del proyecto.</p>
+          <p class="muted">Funciona sin instalación y guarda el progreso en el navegador. La descarga entrega una copia de esta página: necesita las carpetas css y js al lado.</p>
           <div class="row">
-            <button class="pri" id="btnDownload">Descargar app (.html)</button>
+            <button class="pri" id="btnDownload">Descargar copia</button>
             <button class="ghost" id="btnCopy">Copiar código fuente</button>
             <button class="ghost" id="btnProfesor">Modo profesor</button>
           </div>
-          <div id="dlMsg" class="muted" style="margin-top:8px">Descarga lanzada. Si no aparece, usa "Copiar código fuente" y guarda el texto como prl-taller.html.</div>
+          <div id="dlMsg" class="muted" style="margin-top:8px"></div>
         </div>
       </section>
 
@@ -190,71 +73,57 @@
             <svg viewBox="0 0 700 460" width="100%" role="img" aria-labelledby="scT scD">
               <title id="scT">Taller con diez riesgos laborales</title>
               <desc id="scD">Nave de taller con techo, puerta de salida obstruida, extintor tapado, charco, operario sin casco, banco con amoladora sin resguardo, regleta sobrecargada, cables en el suelo, escalera sin bloquear y cajas mal apiladas.</desc>
-              <rect width="700" height="330" fill="#e7e3da"></rect>
-              <rect width="700" height="46" fill="#d8d3c8"></rect>
-              <rect y="330" width="700" height="130" fill="#c3bdaf"></rect>
-              <line y1="330" x2="700" y2="330" stroke="#9a9385" stroke-width="2"></line>
-              <!-- luminaria colgando -->
-              <line x1="250" y1="46" x2="250" y2="64" stroke="#7c766a" stroke-width="2"></line>
-              <rect x="222" y="62" width="56" height="13" rx="2" fill="#f4f1e8" stroke="#8d8779" stroke-width="2" transform="rotate(-8 250 68)"></rect>
-              <rect x="230" y="56" width="40" height="6" fill="#fdf6d8" stroke="#8d8779" stroke-width="1.5" transform="rotate(-8 250 68)"></rect>
-              <!-- ventana -->
-              <rect x="300" y="72" width="110" height="66" fill="#b7d6e7" stroke="#7d8b93" stroke-width="3"></rect>
-              <line x1="355" y1="72" x2="355" y2="138" stroke="#7d8b93" stroke-width="3"></line>
-              <!-- puerta -->
-              <rect x="40" y="150" width="82" height="180" fill="#727a85" stroke="#4d545d" stroke-width="3"></rect>
-              <rect x="49" y="160" width="64" height="78" fill="#959da8"></rect>
-              <circle cx="111" cy="245" r="4" fill="#f4f4f5"></circle>
-              <rect x="52" y="120" width="58" height="24" rx="3" fill="#15803d"></rect>
+              <rect width="700" height="330" fill="#e7e3da"/>
+              <rect width="700" height="46" fill="#d8d3c8"/>
+              <rect y="330" width="700" height="130" fill="#c3bdaf"/>
+              <line y1="330" x2="700" y2="330" stroke="#9a9385" stroke-width="2"/>
+              <line x1="250" y1="46" x2="250" y2="64" stroke="#7c766a" stroke-width="2"/>
+              <rect x="222" y="62" width="56" height="13" rx="2" fill="#f4f1e8" stroke="#8d8779" stroke-width="2" transform="rotate(-8 250 68)"/>
+              <rect x="230" y="56" width="40" height="6" fill="#fdf6d8" stroke="#8d8779" stroke-width="1.5" transform="rotate(-8 250 68)"/>
+              <rect x="300" y="72" width="110" height="66" fill="#b7d6e7" stroke="#7d8b93" stroke-width="3"/>
+              <line x1="355" y1="72" x2="355" y2="138" stroke="#7d8b93" stroke-width="3"/>
+              <rect x="40" y="150" width="82" height="180" fill="#727a85" stroke="#4d545d" stroke-width="3"/>
+              <rect x="49" y="160" width="64" height="78" fill="#959da8"/>
+              <circle cx="111" cy="245" r="4" fill="#f4f4f5"/>
+              <rect x="52" y="120" width="58" height="24" rx="3" fill="#15803d"/>
               <text x="81" y="137" font-size="12" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">SALIDA</text>
-              <!-- cajas en la salida -->
-              <rect x="58" y="282" width="48" height="48" fill="#c99f68" stroke="#8a6535" stroke-width="2"></rect>
-              <rect x="68" y="262" width="36" height="20" fill="#d8b07a" stroke="#8a6535" stroke-width="2"></rect>
-              <!-- extintor tapado -->
-              <rect x="176" y="276" width="26" height="54" rx="6" fill="#c02626" stroke="#7f1616" stroke-width="2"></rect>
-              <rect x="184" y="268" width="10" height="9" fill="#4d545d"></rect>
-              <rect x="164" y="264" width="50" height="26" rx="4" fill="#8d8677" opacity=".9"></rect>
-              <!-- charco -->
-              <ellipse cx="252" cy="402" rx="54" ry="16" fill="#8fc3de" stroke="#5f97b5" stroke-width="2"></ellipse>
-              <ellipse cx="244" cy="399" rx="20" ry="6" fill="#b8ddef"></ellipse>
-              <!-- operario sin casco -->
-              <circle cx="340" cy="196" r="15" fill="#e5b58c" stroke="#a9805c" stroke-width="2"></circle>
-              <rect x="324" y="212" width="32" height="58" rx="6" fill="#2d6c8c" stroke="#1e4b62" stroke-width="2"></rect>
-              <rect x="312" y="220" width="12" height="38" rx="5" fill="#2d6c8c" stroke="#1e4b62" stroke-width="2"></rect>
-              <rect x="356" y="220" width="12" height="38" rx="5" fill="#2d6c8c" stroke="#1e4b62" stroke-width="2"></rect>
-              <rect x="326" y="270" width="12" height="60" fill="#3d4850"></rect>
-              <rect x="342" y="270" width="12" height="60" fill="#3d4850"></rect>
-              <!-- casco colgado -->
-              <rect x="372" y="98" width="56" height="44" fill="#d3cec1" stroke="#9a9488" stroke-width="2"></rect>
-              <path d="M386 128a14 11 0 0 1 28 0z" fill="#f0a01c" stroke="#a86412" stroke-width="2"></path>
-              <!-- banco -->
-              <rect x="398" y="300" width="164" height="12" fill="#a9713f" stroke="#7a4f2a" stroke-width="2"></rect>
-              <rect x="406" y="312" width="10" height="42" fill="#7a4f2a"></rect>
-              <rect x="544" y="312" width="10" height="42" fill="#7a4f2a"></rect>
-              <!-- amoladora sin resguardo -->
-              <rect x="410" y="282" width="46" height="18" rx="4" fill="#3f4a52" stroke="#22292e" stroke-width="2"></rect>
-              <circle cx="466" cy="290" r="17" fill="#cfd4d8" stroke="#7d858c" stroke-width="2"></circle>
-              <circle cx="466" cy="290" r="3" fill="#7d858c"></circle>
-              <!-- regleta sobrecargada -->
-              <rect x="502" y="288" width="56" height="12" rx="3" fill="#f4f4f5" stroke="#6b7280" stroke-width="2"></rect>
-              <line x1="510" y1="288" x2="514" y2="276" stroke="#374151" stroke-width="3"></line>
-              <line x1="524" y1="288" x2="528" y2="274" stroke="#374151" stroke-width="3"></line>
-              <line x1="538" y1="288" x2="542" y2="276" stroke="#374151" stroke-width="3"></line>
-              <!-- cables suelo -->
-              <path d="M436 396q40-20 80 0t66-6" stroke="#2f3237" stroke-width="7" fill="none" stroke-linecap="round"></path>
-              <path d="M448 414q46-16 92 4" stroke="#4b545d" stroke-width="5" fill="none" stroke-linecap="round"></path>
-              <!-- escalera sin bloquear -->
-              <line x1="578" y1="150" x2="566" y2="330" stroke="#9aa1a8" stroke-width="7"></line>
-              <line x1="614" y1="150" x2="626" y2="330" stroke="#9aa1a8" stroke-width="7"></line>
-              <line x1="580" y1="182" x2="612" y2="182" stroke="#9aa1a8" stroke-width="6"></line>
-              <line x1="577" y1="222" x2="615" y2="222" stroke="#9aa1a8" stroke-width="6"></line>
-              <line x1="574" y1="262" x2="618" y2="262" stroke="#9aa1a8" stroke-width="6"></line>
-              <line x1="570" y1="302" x2="622" y2="302" stroke="#9aa1a8" stroke-width="6"></line>
-              <!-- cajas mal apiladas -->
-              <rect x="646" y="268" width="46" height="62" fill="#c99f68" stroke="#8a6535" stroke-width="2"></rect>
-              <rect x="652" y="232" width="36" height="34" fill="#d8b07a" stroke="#8a6535" stroke-width="2" transform="rotate(-8 670 249)"></rect>
-              <rect x="658" y="208" width="24" height="24" fill="#c99f68" stroke="#8a6535" stroke-width="2" transform="rotate(10 670 220)"></rect>
-              <g id="hits"><g class="hit"><circle class="hz" cx="86" cy="300" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="188" cy="292" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="250" cy="402" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="340" cy="196" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="440" cy="284" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="530" cy="288" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="490" cy="400" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="596" cy="186" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="668" cy="262" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="250" cy="66" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="81" cy="132" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="400" cy="120" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g><g class="hit"><circle class="hz" cx="470" cy="316" r="24" fill="transparent" stroke="rgba(77,84,93,.4)" stroke-width="2" stroke-dasharray="4 4"></circle></g></g>
+              <rect x="58" y="282" width="48" height="48" fill="#c99f68" stroke="#8a6535" stroke-width="2"/>
+              <rect x="68" y="262" width="36" height="20" fill="#d8b07a" stroke="#8a6535" stroke-width="2"/>
+              <rect x="176" y="276" width="26" height="54" rx="6" fill="#c02626" stroke="#7f1616" stroke-width="2"/>
+              <rect x="184" y="268" width="10" height="9" fill="#4d545d"/>
+              <rect x="164" y="264" width="50" height="26" rx="4" fill="#8d8677" opacity=".9"/>
+              <ellipse cx="252" cy="402" rx="54" ry="16" fill="#8fc3de" stroke="#5f97b5" stroke-width="2"/>
+              <ellipse cx="244" cy="399" rx="20" ry="6" fill="#b8ddef"/>
+              <circle cx="340" cy="196" r="15" fill="#e5b58c" stroke="#a9805c" stroke-width="2"/>
+              <rect x="324" y="212" width="32" height="58" rx="6" fill="#2d6c8c" stroke="#1e4b62" stroke-width="2"/>
+              <rect x="312" y="220" width="12" height="38" rx="5" fill="#2d6c8c" stroke="#1e4b62" stroke-width="2"/>
+              <rect x="356" y="220" width="12" height="38" rx="5" fill="#2d6c8c" stroke="#1e4b62" stroke-width="2"/>
+              <rect x="326" y="270" width="12" height="60" fill="#3d4850"/>
+              <rect x="342" y="270" width="12" height="60" fill="#3d4850"/>
+              <rect x="372" y="98" width="56" height="44" fill="#d3cec1" stroke="#9a9488" stroke-width="2"/>
+              <path d="M386 128a14 11 0 0 1 28 0z" fill="#f0a01c" stroke="#a86412" stroke-width="2"/>
+              <rect x="398" y="300" width="164" height="12" fill="#a9713f" stroke="#7a4f2a" stroke-width="2"/>
+              <rect x="406" y="312" width="10" height="42" fill="#7a4f2a"/>
+              <rect x="544" y="312" width="10" height="42" fill="#7a4f2a"/>
+              <rect x="410" y="282" width="46" height="18" rx="4" fill="#3f4a52" stroke="#22292e" stroke-width="2"/>
+              <circle cx="466" cy="290" r="17" fill="#cfd4d8" stroke="#7d858c" stroke-width="2"/>
+              <circle cx="466" cy="290" r="3" fill="#7d858c"/>
+              <rect x="502" y="288" width="56" height="12" rx="3" fill="#f4f4f5" stroke="#6b7280" stroke-width="2"/>
+              <line x1="510" y1="288" x2="514" y2="276" stroke="#374151" stroke-width="3"/>
+              <line x1="524" y1="288" x2="528" y2="274" stroke="#374151" stroke-width="3"/>
+              <line x1="538" y1="288" x2="542" y2="276" stroke="#374151" stroke-width="3"/>
+              <path d="M436 396q40-20 80 0t66-6" stroke="#2f3237" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M448 414q46-16 92 4" stroke="#4b545d" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <line x1="578" y1="150" x2="566" y2="330" stroke="#9aa1a8" stroke-width="7"/>
+              <line x1="614" y1="150" x2="626" y2="330" stroke="#9aa1a8" stroke-width="7"/>
+              <line x1="580" y1="182" x2="612" y2="182" stroke="#9aa1a8" stroke-width="6"/>
+              <line x1="577" y1="222" x2="615" y2="222" stroke="#9aa1a8" stroke-width="6"/>
+              <line x1="574" y1="262" x2="618" y2="262" stroke="#9aa1a8" stroke-width="6"/>
+              <line x1="570" y1="302" x2="622" y2="302" stroke="#9aa1a8" stroke-width="6"/>
+              <rect x="646" y="268" width="46" height="62" fill="#c99f68" stroke="#8a6535" stroke-width="2"/>
+              <rect x="652" y="232" width="36" height="34" fill="#d8b07a" stroke="#8a6535" stroke-width="2" transform="rotate(-8 670 249)"/>
+              <rect x="658" y="208" width="24" height="24" fill="#c99f68" stroke="#8a6535" stroke-width="2" transform="rotate(10 670 220)"/>
+              <g id="hits"></g>
             </svg>
           </div>
           <div class="row" style="margin-top:10px">
@@ -270,8 +139,8 @@
         <div class="card">
           <h2>Checklist de apertura</h2>
           <p class="muted">Doce comprobaciones agrupadas. Al cerrar el turno se guarda un registro con fecha y hora.</p>
-          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="chkBarWrap"><i id="chkBar" style="width: 0%;"></i></div>
-          <div id="chkList"><div class="grp">Acceso y orden</div><label class="item"><input type="checkbox"><span>Zona de paso y salida despejadas</span></label><label class="item"><input type="checkbox"><span>Cables recogidos o con pasacables</span></label><label class="item"><input type="checkbox"><span>Suelo seco y sin residuos</span></label><div class="grp">EPI</div><label class="item"><input type="checkbox"><span>EPI revisado y puesto</span></label><label class="item"><input type="checkbox"><span>EPI del puesto disponible para quien entre</span></label><label class="item"><input type="checkbox"><span>Calzado de seguridad con suela íntegra</span></label><div class="grp">Energía y herramienta</div><label class="item"><input type="checkbox"><span>Herramienta sin cables pelados ni enchufes flojos</span></label><label class="item"><input type="checkbox"><span>Regletas sin sobrecarga</span></label><label class="item"><input type="checkbox"><span>Resguardos de máquina en su sitio</span></label><div class="grp">Ergonomía y emergencia</div><label class="item"><input type="checkbox"><span>Pantalla a la altura de los ojos y silla regulada</span></label><label class="item"><input type="checkbox"><span>Extintor, botiquín y salida localizados</span></label><label class="item"><input type="checkbox"><span>Ruta de evacuación y punto de reunión recordados</span></label></div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="chkBarWrap"><i id="chkBar"></i></div>
+          <div id="chkList"></div>
           <div class="row" style="margin-top:12px">
             <button class="pri" id="btnCerrarTurno">Cerrar turno</button>
             <button class="ghost" id="btnResetChk">Nuevo turno</button>
@@ -285,7 +154,7 @@
         <div class="card">
           <h2>Trivial de normativa</h2>
           <p class="muted">Diez preguntas al azar de un banco de veinte. Veinte segundos por pregunta.</p>
-          <div id="trivBox"><div class="row" style="justify-content: space-between;"><span class="chip">Pregunta 1 de 10</span><span class="chip" id="qTime">0 s</span></div><p style="margin-top: 10px; font-weight: 500;">Un cuadro eléctrico debe estar:</p><button class="opt" disabled="">Abierto para maniobrar</button><button class="opt" disabled="">Cerrado y señalizado</button><button class="opt" disabled="">Sin señalizar</button><div class="fb no">Tiempo agotado. Cerrado, señalizado y con acceso libre (RD 614/2001).</div><button class="pri">Siguiente</button></div>
+          <div id="trivBox"></div>
         </div>
       </section>
 
@@ -293,7 +162,7 @@
         <div class="card">
           <h2>Simulacro de evacuación</h2>
           <p class="muted">Seis decisiones encadenadas. Lo que elijas cambia el siguiente paso.</p>
-          <div id="simBox"><span class="chip">Paso 1 de 6</span><p style="margin-top: 10px; font-weight: 500;">Suena la alarma. Lo primero:</p><button class="opt">Coger móvil y mochila</button><button class="opt">Dejar el trabajo en seguro y salir</button><button class="opt">Terminar la tarea</button></div>
+          <div id="simBox"></div>
         </div>
       </section>
 
@@ -302,7 +171,7 @@
           <h2>Guía por puesto</h2>
           <p class="muted">Riesgos y medidas en orden de eficacia: eliminar, proteger en colectivo, formar y por último el EPI.</p>
           <input type="search" id="busca" placeholder="Buscar puesto, herramienta o término…" aria-label="Buscar en la guía">
-          <div id="guiaBox" style="margin-top:10px"><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Técnico de sistemas</p><span class="pill">puesto</span><p class="grp">Riesgos</p><ul><li>Sedestación prolongada y fatiga visual</li><li>Cableado y regletas en el paso</li><li>Ruido y frío en CPD</li><li>Carga de equipos</li></ul><p class="grp">Medidas</p><ul><li>Silla y pantalla regulables, pausas de 5 min por hora</li><li>Canaletas y peines</li><li>Protección auditiva y guantes en CPD</li><li>Carro o mochila, carga simétrica</li></ul></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Montador de redes</p><span class="pill">puesto</span><p class="grp">Riesgos</p><ul><li>Trabajo en altura</li><li>Cortes con herramienta</li><li>Riesgo eléctrico en armarios</li><li>Posturas forzadas</li></ul><p class="grp">Medidas</p><ul><li>Arnés y línea de vida desde 2 m, escalera bloqueada</li><li>Guantes y gafas, herramienta revisada</li><li>Verificar ausencia de tensión y bloquear</li><li>Planificar y hacer pausas</li></ul></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Cableado estructurado</p><span class="pill">puesto</span><p class="grp">Riesgos</p><ul><li>Caídas por cables y escaleras</li><li>Cortes con cuchilla y fibra en los ojos</li><li>Contacto eléctrico en falso techo</li><li>Sobreesfuerzo al tirar de mazos</li></ul><p class="grp">Medidas</p><ul><li>Orden, pasacables y huecos señalizados</li><li>Guantes anticorte y gafas; no soplar la fibra</li><li>Cortar tensión y comprobar con polímetro</li><li>Tirar por tramos y con ayuda</li></ul></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Amoladora angular</p><span class="pill">ficha de herramienta</span><p class="grp">Riesgos</p><ul><li>Proyección de fragmentos</li><li>Corte</li><li>Ruido</li><li>Vibración</li></ul><p class="grp">Medidas</p><ul><li>Gafas y pantalla facial</li><li>Guantes</li><li>Protección auditiva</li><li>Disco adecuado sin grietas y resguardo puesto</li></ul></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Taladro percutor</p><span class="pill">ficha de herramienta</span><p class="grp">Riesgos</p><ul><li>Proyección de polvo</li><li>Contacto eléctrico</li><li>Perforar instalación oculta</li></ul><p class="grp">Medidas</p><ul><li>Gafas y mascarilla</li><li>Cable y enchufe revisados</li><li>Detector de metales antes de perforar</li></ul></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Limpiador desengrasante</p><span class="pill">ficha de herramienta</span><p class="grp">Riesgos</p><ul><li>Salpicaduras en ojos y piel</li><li>Vapores</li><li>Mezclas incompatibles</li></ul><p class="grp">Medidas</p><ul><li>Guantes de nitrilo y gafas</li><li>Ventilación</li><li>No mezclar con lejía y leer la ficha de datos de seguridad</li></ul></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Escalera de tijera</p><span class="pill">ficha de herramienta</span><p class="grp">Riesgos</p><ul><li>Caída en altura</li><li>Vuelco</li><li>Pellizcos al plegar</li></ul><p class="grp">Medidas</p><ul><li>Bloqueo de frenos y revisión previa</li><li>No pasar del penúltimo peldaño ni trabajar a horcajadas</li><li>Guantes al manipular</li></ul></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Peligro</p><p class="muted">Fuente con potencial de causar daño.</p></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Riesgo</p><p class="muted">Probabilidad de que el peligro se materialice por su gravedad.</p></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">EPI</p><p class="muted">Equipo de protección individual: casco, guantes, gafas, arnés.</p></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Evaluación de riesgos</p><p class="muted">Identificar peligros y decidir medidas antes de empezar.</p></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Accidente in itinere</p><p class="muted">El ocurrido en el trayecto habitual de casa al trabajo.</p></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Punto de reunión</p><p class="muted">Lugar seguro donde se pasa lista tras evacuar.</p></div><div class="card"><p style="font-weight: 500; margin: 0px 0px 4px;">Ficha de datos de seguridad</p><p class="muted">Documento obligatorio con peligros y primeros auxilios de un producto químico.</p></div></div>
+          <div id="guiaBox" style="margin-top:10px"></div>
         </div>
       </section>
 
@@ -316,7 +185,7 @@
               <div id="beatCount" class="muted">Parado</div>
               <div class="row" style="margin-top:6px">
                 <button class="pri" id="btnMetro">Iniciar ritmo</button>
-                <button class="ghost" id="btnMetroStop" disabled="">Parar</button>
+                <button class="ghost" id="btnMetroStop" disabled>Parar</button>
               </div>
             </div>
           </div>
@@ -333,7 +202,7 @@
             <button class="pri" id="btnInfCopy">Copiar informe</button>
             <button class="ghost" id="btnInfPrint">Imprimir</button>
           </div>
-          <textarea id="infOut" class="mono" style="margin-top:10px; min-height:150px" readonly="" placeholder="Aquí aparece el informe"></textarea>
+          <textarea id="infOut" class="mono" style="margin-top:10px; min-height:150px" readonly placeholder="Aquí aparece el informe"></textarea>
         </div>
       </section>
 
@@ -354,7 +223,7 @@
             <button class="ghost" id="bExport">Exportar texto</button>
             <button class="ghost" id="bJson">Exportar JSON</button>
           </div>
-          <div id="bList" style="margin-top:12px"><p class="muted">Sin entradas todavía.</p></div>
+          <div id="bList" style="margin-top:12px"></div>
           <textarea id="bOut" class="mono" style="margin-top:10px; min-height:130px" placeholder="Texto exportado"></textarea>
         </div>
       </section>
@@ -371,554 +240,7 @@
     </div>
   </div>
 </div>
-
-<script>
-(function(){
-  var R = document.getElementById('app');
-  var $ = function(id){ return document.getElementById(id); };
-
-  /* ---------- estado ---------- */
-  var DB = {
-    found: [], misses: [], chk: {}, hist: [], trivBest: 0, simBest: 0, bit: [], pin: '1234'
-  };
-  try{ var raw = localStorage.getItem('prl_v2'); if(raw) DB = Object.assign(DB, JSON.parse(raw)); }catch(e){}
-  function save(){ try{ localStorage.setItem('prl_v2', JSON.stringify(DB)); }catch(e){} }
-  function today(){ var d = new Date(); return d.toLocaleDateString('es-ES') + ' ' + d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}); }
-
-  /* ---------- navegación ---------- */
-  var MODS = [
-    ['panel','Panel','M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z'],
-    ['detecta','Inspección','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm10 17l-5-5'],
-    ['check','Checklist','M4 6h11M4 12h11M4 18h7M18 4l3 3-3 3'],
-    ['trivial','Trivial','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 13h.01M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7'],
-    ['sim','Simulacro','M5 3v18M5 4h11l-2 4 2 4H5'],
-    ['guia','Guía','M4 5h7v15H4zM13 5h7v15h-7'],
-    ['rcp','RCP','M3 12h4l2-5 3 10 2-5h5'],
-    ['informe','Informe','M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5'],
-    ['bitacora','Bitácora','M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM8 4v16']
-  ];
-  var TITLES = {
-    panel:['Panel del turno','Formación práctica en prevención antes de entrar al taller.'],
-    detecta:['Inspección del taller','Reconoce peligros y su medida correctora.'],
-    check:['Checklist de apertura','Doce comprobaciones antes de empezar.'],
-    trivial:['Trivial de normativa','Diez preguntas al azar con explicación.'],
-    sim:['Simulacro de evacuación','Seis decisiones, un recorrido.'],
-    guia:['Guía por puesto','Riesgos, medidas y fichas de herramienta.'],
-    rcp:['RCP básica','Ritmo de compresiones y secuencia.'],
-    informe:['Informe del turno','Resultados listos para entregar.'],
-    bitacora:['Bitácora del equipo','Qué pedimos a la IA y qué cambiamos.']
-  };
-  var nav = $('nav');
-  MODS.forEach(function(m){
-    var b = document.createElement('button');
-    b.dataset.k = m[0];
-    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+m[2]+'"/></svg><span>'+m[1]+'</span>';
-    b.onclick = function(){ go(m[0]); };
-    nav.appendChild(b);
-  });
-  function go(k){
-    MODS.forEach(function(m){ $('s-'+m[0]).classList.toggle('on', m[0]===k); });
-    Array.prototype.forEach.call(nav.children, function(b){ if(b.dataset.k===k) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-    $('tTitle').textContent = TITLES[k][0];
-    $('tSub').textContent = TITLES[k][1];
-    window.scrollTo({top:0, behavior:'smooth'});
-    if(k==='informe') buildInf();
-    if(k==='rcp') buildRcp();
-  }
-  $('cFecha').textContent = today();
-
-  /* ---------- progreso ---------- */
-  function pct(){
-    var a = DB.found.length/10, b = countChk()/12, c = DB.trivBest/10, d = DB.simBest/6;
-    return Math.round(((a+b+c+d)/4)*100);
-  }
-  function refresh(){
-    $('cRiesgo').textContent = 'Riesgos ' + DB.found.length + '/10';
-    $('kRiesgo').textContent = DB.found.length + '/10';
-    $('kChk').textContent = Math.round(countChk()/12*100) + ' %';
-    $('kTriv').textContent = DB.trivBest + '/10';
-    $('kSim').textContent = DB.simBest + '/6';
-    var p = pct();
-    $('sidePct').textContent = 'Progreso global: ' + p + ' %';
-    $('cRiesgo').className = 'chip' + (DB.found.length===10 ? ' ok' : ' warn');
-    save();
-  }
-  var TILES = [
-    ['detecta','Inspección del taller','Marca los 10 riesgos'],
-    ['check','Checklist','Antes de encender nada'],
-    ['trivial','Trivial','Normativa y señales'],
-    ['sim','Simulacro','Evacúa sin errores'],
-    ['guia','Guía por puesto','Consulta y busca'],
-    ['rcp','RCP básica','Ritmo y secuencia'],
-    ['informe','Informe','Resumen para entregar'],
-    ['bitacora','Bitácora','Registro del equipo']
-  ];
-  TILES.forEach(function(t){
-    var b = document.createElement('button');
-    b.className = 'tile';
-    b.innerHTML = '<b>'+t[1]+'</b><span>'+t[2]+'</span>';
-    b.onclick = function(){ go(t[0]); };
-    $('tiles').appendChild(b);
-  });
-
-  /* ---------- modal ---------- */
-  var modal = $('modal');
-  function openM(title, html){
-    $('mTitle').textContent = title;
-    $('mBody').innerHTML = html;
-    modal.classList.add('on');
-    var f = modal.querySelector('input, button.pri');
-    if(f) f.focus();
-  }
-  function closeM(){ modal.classList.remove('on'); }
-  $('mClose').onclick = closeM;
-  modal.onclick = function(e){ if(e.target===modal) closeM(); };
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeM(); });
-
-  /* ---------- descarga / copia ---------- */
-  function source(){
-    return '<!DOCTYPE html>\n<!-- PRL taller · app formativa de prevención de riesgos laborales -->\n' + document.documentElement.outerHTML;
-  }
-  $('btnDownload').onclick = function(){
-    try{
-      var blob = new Blob([source()], {type:'text/html;charset=utf-8'});
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'prl-taller.html';
-      document.body.appendChild(a); a.click(); a.remove();
-      $('dlMsg').textContent = 'Descarga lanzada. Si no aparece, usa "Copiar código fuente" y guarda el texto como prl-taller.html.';
-    }catch(e){
-      $('dlMsg').textContent = 'El navegador bloqueó la descarga. Usa "Copiar código fuente".';
-    }
-  };
-  $('btnCopy').onclick = function(){
-    var src = source();
-    openM('Código fuente completo', '<p class="muted">Selecciona todo, copia y guarda como <span class="mono">prl-taller.html</span>. Se abre con doble clic en cualquier navegador.</p><textarea class="mono" id="srcOut" style="min-height:300px" readonly></textarea><div class="row" style="margin-top:8px"><button class="pri" id="srcSel">Seleccionar todo</button></div>');
-    $('srcOut').value = src;
-    $('srcSel').onclick = function(){ $('srcOut').focus(); $('srcOut').select(); try{ document.execCommand('copy'); $('srcSel').textContent = 'Copiado'; }catch(e){} };
-  };
-
-  /* ---------- modo profesor ---------- */
-  $('btnProfesor').onclick = function(){
-    openM('Modo profesor', '<label class="f" for="pin">PIN</label><input type="password" id="pin" placeholder="1234" inputmode="numeric"><p class="muted" style="margin-top:8px">PIN por defecto: 1234. Cámbialo en el código antes de entregar.</p><div class="row" style="margin-top:8px"><button class="pri" id="pinOk">Entrar</button></div><div id="pinMsg" class="muted"></div>');
-    $('pinOk').onclick = function(){
-      if($('pin').value.trim() !== DB.pin){ $('pinMsg').textContent = 'PIN incorrecto.'; return; }
-      openM('Panel del profesor', '<ul><li>Riesgos marcados: ' + DB.found.length + '/10</li><li>Checklist: ' + countChk() + '/12</li><li>Mejor trivial: ' + DB.trivBest + '/10</li><li>Mejor simulacro: ' + DB.simBest + '/6</li><li>Registros de turno: ' + DB.hist.length + '</li><li>Entradas de bitácora: ' + DB.bit.length + '</li></ul><p class="muted">Soluciones de la inspección: salida bloqueada, extintor tapado, operario sin casco, amoladora sin resguardo, regleta sobrecargada, cables en el paso, escalera sin bloquear, cajas mal apiladas, charco sin señalizar, luminaria suelta.</p><div class="row"><button class="ghost" id="wipe">Borrar todo el progreso</button></div>');
-      $('wipe').onclick = function(){
-        DB = {found:[],misses:[],chk:{},hist:[],trivBest:0,simBest:0,bit:[],pin:'1234'};
-        save(); location.reload();
-      };
-    };
-  };
-
-  /* ---------- inspección ---------- */
-  var HZ = [
-    {id:'salida',x:86,y:300,t:'Salida obstruida',d:'Cajas delante de la puerta. En una evacuación se pierden segundos y se tropieza: la zona de paso debe quedar libre (RD 486/1997).'},
-    {id:'extintor',x:188,y:292,t:'Extintor tapado',d:'El extintor debe estar señalizado y accesible a menos de 15 m. Si hay que mover trastos, ya no sirve.'},
-    {id:'charco',x:250,y:402,t:'Charco sin señalizar',d:'Líquido derramado: resbalón. Se limpia, se seca y mientras tanto se baliza con cono o señal.'},
-    {id:'casco',x:340,y:196,t:'Operario sin casco',d:'Con riesgo de golpes en la cabeza el casco es EPI obligatorio y debe ir puesto, no colgado (RD 773/1997).'},
-    {id:'amoladora',x:440,y:284,t:'Amoladora sin resguardo',d:'Sin carcasa de protección, la proyección de fragmentos alcanza la cara. Resguardo puesto y pantalla facial.'},
-    {id:'regleta',x:530,y:288,t:'Regleta sobrecargada',d:'Varios equipos en una regleta sin comprobar la potencia: calentamiento e incendio. Una base por equipo pesado.'},
-    {id:'cables',x:490,y:400,t:'Cables cruzando el paso',d:'Tropiezo y caída al mismo nivel. Se agrupan, se recogen o se cubren con pasacables.'},
-    {id:'escalera',x:596,y:186,t:'Escalera sin bloquear',d:'Escalera de tijera abierta sin frenos: hay que bloquearla, revisarla y no pasar del penúltimo peldaño.'},
-    {id:'cajas',x:668,y:262,t:'Cajas mal apiladas',d:'Apilado inclinado y fuera de escuadra: se derrumba. Base estable, peso abajo y altura limitada.'},
-    {id:'luz',x:250,y:66,t:'Luminaria suelta',d:'Luminaria colgando del techo: riesgo de caída y de contacto. Revisión y sujeción antes de usar la zona.'}
-  ];
-  var DEC = [
-    {id:'senal',x:81,y:132,t:'Señal de salida correcta',d:'Verde, visible y sobre la puerta. Bien colocada (RD 485/1997).'},
-    {id:'cascoP',x:400,y:120,t:'Casco en su panel',d:'Aquí está en su sitio, pero quien trabaja no lo lleva. Trampa.'},
-    {id:'banco',x:470,y:316,t:'Banco de trabajo estable',d:'Patas firmes y altura correcta. Sin problema.'}
-  ];
-  var hits = $('hits'), detLog = $('detLog');
-  function paintDet(){
-    hits.innerHTML = '';
-    HZ.concat(DEC).forEach(function(h){
-      var isH = HZ.indexOf(h) > -1;
-      var done = isH ? DB.found.indexOf(h.id) > -1 : DB.misses.indexOf(h.id) > -1;
-      var g = document.createElementNS('http://www.w3.org/2000/svg','g');
-      g.setAttribute('class','hit');
-      var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
-      c.setAttribute('class','hz');
-      c.setAttribute('cx',h.x); c.setAttribute('cy',h.y); c.setAttribute('r',24);
-      c.setAttribute('fill', done ? (isH ? 'rgba(21,128,61,.3)' : 'rgba(185,28,28,.26)') : 'transparent');
-      c.setAttribute('stroke', done ? (isH ? '#15803d' : '#b91c1c') : 'rgba(77,84,93,.4)');
-      c.setAttribute('stroke-width','2');
-      if(!done) c.setAttribute('stroke-dasharray','4 4');
-      g.appendChild(c);
-      g.onclick = function(){ pick(h); };
-      hits.appendChild(g);
-    });
-    $('detState').textContent = DB.found.length + ' de 10';
-    refresh();
-  }
-  function log(txt, cls){
-    var d = document.createElement('div');
-    d.className = cls; d.textContent = txt;
-    detLog.insertBefore(d, detLog.firstChild);
-  }
-  function pick(h){
-    if(HZ.indexOf(h) > -1){
-      if(DB.found.indexOf(h.id) > -1) return;
-      DB.found.push(h.id);
-      log('Correcto: ' + h.t + '. ' + h.d, 'ok');
-      if(DB.found.length === 10) log('Inspección completa. Pasa al checklist del turno.', 'ok');
-    } else {
-      if(DB.misses.indexOf(h.id) > -1) return;
-      DB.misses.push(h.id);
-      log('Fallo: ' + h.t + '. ' + h.d, 'no');
-    }
-    paintDet();
-  }
-  $('btnHint').onclick = function(){
-    var pend = HZ.filter(function(h){ return DB.found.indexOf(h.id) < 0; });
-    if(!pend.length){ log('No queda nada por encontrar.', 'ok'); return; }
-    var h = pend[Math.floor(Math.random()*pend.length)];
-    log('Pista: mira la zona de «' + h.t.toLowerCase() + '».', 'ok');
-    var idx = HZ.indexOf(h);
-    var c = hits.children[idx];
-    if(c){ c.classList.add('pulse'); setTimeout(function(){ c.classList.remove('pulse'); }, 4000); }
-  };
-  $('btnResetDet').onclick = function(){ DB.found = []; DB.misses = []; detLog.innerHTML = ''; paintDet(); };
-
-  /* ---------- checklist ---------- */
-  var GRUPOS = [
-    ['Acceso y orden', ['Zona de paso y salida despejadas','Cables recogidos o con pasacables','Suelo seco y sin residuos']],
-    ['EPI', ['EPI revisado y puesto','EPI del puesto disponible para quien entre','Calzado de seguridad con suela íntegra']],
-    ['Energía y herramienta', ['Herramienta sin cables pelados ni enchufes flojos','Regletas sin sobrecarga','Resguardos de máquina en su sitio']],
-    ['Ergonomía y emergencia', ['Pantalla a la altura de los ojos y silla regulada','Extintor, botiquín y salida localizados','Ruta de evacuación y punto de reunión recordados']]
-  ];
-  var ITEMS = [].concat.apply([], GRUPOS.map(function(g){ return g[1]; }));
-  function countChk(){ return ITEMS.filter(function(_, i){ return DB.chk[i]; }).length; }
-  var chkList = $('chkList');
-  GRUPOS.forEach(function(g){
-    var h = document.createElement('div');
-    h.className = 'grp'; h.textContent = g[0];
-    chkList.appendChild(h);
-    g[1].forEach(function(txt){
-      var i = ITEMS.indexOf(txt);
-      var row = document.createElement('label');
-      row.className = 'item';
-      var cb = document.createElement('input');
-      cb.type = 'checkbox'; cb.checked = !!DB.chk[i];
-      cb.onchange = function(){ DB.chk[i] = cb.checked; updChk(); };
-      var sp = document.createElement('span'); sp.textContent = txt;
-      row.appendChild(cb); row.appendChild(sp);
-      chkList.appendChild(row);
-    });
-  });
-  function updChk(){
-    var n = countChk(), pc = Math.round(n/ITEMS.length*100);
-    $('chkBar').style.width = pc + '%';
-    $('chkBarWrap').setAttribute('aria-valuenow', n);
-    $('chkMsg').textContent = n + ' de ' + ITEMS.length + (n===ITEMS.length ? ' · turno listo' : '');
-    refresh();
-  }
-  $('btnCerrarTurno').onclick = function(){
-    var n = countChk();
-    DB.hist.unshift({f: today(), n: n});
-    DB.hist = DB.hist.slice(0,10);
-    save(); renderHist();
-    logTurno(n);
-  };
-  function logTurno(n){
-    var d = document.createElement('div');
-    d.className = 'fb ' + (n===ITEMS.length ? 'ok' : 'no');
-    d.textContent = n === ITEMS.length ? 'Turno cerrado al 100 %. Registro guardado.' : 'Turno cerrado con ' + n + ' de ' + ITEMS.length + '. Revisa lo pendiente antes de usar el puesto.';
-    $('hist').prepend(d);
-  }
-  function renderHist(){
-    var box = $('hist');
-    Array.prototype.slice.call(box.querySelectorAll('.reg')).forEach(function(x){ x.remove(); });
-    DB.hist.forEach(function(h){
-      var d = document.createElement('div');
-      d.className = 'reg muted';
-      d.textContent = h.f + ' · ' + h.n + '/12 comprobados';
-      box.appendChild(d);
-    });
-  }
-  $('btnResetChk').onclick = function(){
-    DB.chk = {};
-    Array.prototype.forEach.call(chkList.querySelectorAll('input'), function(c){ c.checked = false; });
-    updChk();
-  };
-  renderHist(); updChk();
-
-  /* ---------- trivial ---------- */
-  var BANK = [
-    ['La ley base de prevención en España es…', ['Ley 31/1995 de PRL','Estatuto de los Trabajadores','Ley 39/2015'], 0, 'La Ley 31/1995 fija el derecho a protección eficaz y las obligaciones del empresario.'],
-    ['Señal triangular, borde negro, fondo amarillo:', ['Obligación','Advertencia de peligro','Salvamento'], 1, 'Amarillo triangular advierte. Azul circular obliga. Verde cuadrado salva (RD 485/1997).'],
-    ['Orden del protocolo PAS:', ['Avisar, proteger, socorrer','Proteger, avisar, socorrer','Socorrer, proteger, avisar'], 1, 'Primero proteger la zona, luego avisar al 112 y por último socorrer.'],
-    ['En incendio, el ascensor:', ['Se usa si hay humo','No se usa, se baja por escalera','Se usa solo con carga'], 1, 'Puede pararse o llenarse de humo: escalera y punto de reunión.'],
-    ['Extintor de polvo ABC sirve para:', ['Sólidos, líquidos y gases','Solo madera y papel','Solo cuadros eléctricos'], 0, 'En electricidad se usa CO2 para no dañar equipos.'],
-    ['El EPI es la última barrera porque:', ['Es caro','No elimina el riesgo, solo lo reduce','Lo exige el fabricante'], 1, 'Eliminar, proteger en colectivo y, si no basta, EPI.'],
-    ['En escalera de tijera se debe:', ['Subir de dos en dos','Trabajar a horcajadas','Bloquearla y no pasar del penúltimo peldaño'], 2, 'Revisada, abierta y bloqueada; sin subir al último peldaño.'],
-    ['Ocho horas de pantalla obligan a:', ['Pausas y revisión ergonómica','Nada, es sedentario','Gafas de sol'], 0, 'RD 488/1997: pausas, silla regulable, pantalla a la altura de los ojos.'],
-    ['Antes de perforar una pared hay que:', ['Comprobar instalaciones ocultas','Poner el taladro al máximo','Quitar la broca'], 0, 'Detector de metales o planos: evitar cables y tuberías.'],
-    ['Trabajo en altura empieza a partir de:', ['1 m','2 m','5 m'], 1, 'Desde 2 m se requiere protección contra caídas (RD 2177/2004).'],
-    ['Un accidente «in itinere» ocurre:', ['En el puesto','En el trayecto habitual al trabajo','En el comedor'], 1, 'Se considera accidente de trabajo el del trayecto habitual.'],
-    ['La primera medida contra el ruido es:', ['Tapones','Eliminar o aislar la fuente','Aumentar la jornada'], 1, 'Actuación en origen antes que protección individual.'],
-    ['Un cuadro eléctrico debe estar:', ['Abierto para maniobrar','Cerrado y señalizado','Sin señalizar'], 1, 'Cerrado, señalizado y con acceso libre (RD 614/2001).'],
-    ['Ante un golpe de calor se debe:', ['Dar café','Llevar a lugar fresco, aflojar ropa y avisar','Tapar con manta'], 1, 'Enfriar, hidratar si está consciente y avisar al 112.'],
-    ['Los extintores se revisan:', ['Cada 10 años','Periódicamente según normativa','Solo tras usarlos'], 1, 'Revisión trimestral por personal autorizado y recarga tras uso.'],
-    ['La ergonomía busca:', ['Adaptar el puesto a la persona','Que la persona aguante el puesto','Reducir plantilla'], 0, 'Adaptación del trabajo a quien lo hace.'],
-    ['Cable pelado en una herramienta:', ['Se forra con cinta y sigue','Se retira hasta repararla','Se usa con guantes'], 1, 'Riesgo eléctrico: fuera de servicio y etiquetada.'],
-    ['Punto de reunión es:', ['Donde está la máquina','Lugar seguro para el recuento','La puerta del jefe'], 1, 'Permite verificar que no queda nadie dentro.'],
-    ['Ante un atrapamiento de mano:', ['Tirar de la persona','Parar la máquina y avisar','Echar agua'], 1, 'Parar la fuente de energía antes de liberar.'],
-    ['El orden y limpieza (5S) es:', ['Estética','Medida preventiva básica','Tarea del becario'], 1, 'Reduce golpes, caídas y búsquedas: prevención pura.']
-  ];
-  var qOrder = [], qi = 0, qs = 0, qTimer = null, qLeft = 0;
-  var trivBox = $('trivBox');
-  function newRound(){
-    qOrder = BANK.map(function(_, i){ return i; }).sort(function(){ return Math.random()-.5; }).slice(0,10);
-    qi = 0; qs = 0; renderQ();
-  }
-  function renderQ(){
-    clearInterval(qTimer);
-    trivBox.innerHTML = '';
-    if(qi >= qOrder.length){
-      if(qs > DB.trivBest) DB.trivBest = qs;
-      refresh();
-      trivBox.innerHTML = '<p><strong>Resultado: ' + qs + ' de 10.</strong> ' + (qs >= 8 ? 'Nivel suficiente para entrar al taller.' : 'Repasa la guía y repite.') + '</p>';
-      var b = document.createElement('button');
-      b.className = 'pri'; b.textContent = 'Nueva ronda';
-      b.onclick = newRound;
-      trivBox.appendChild(b);
-      return;
-    }
-    var it = BANK[qOrder[qi]];
-    var meta = document.createElement('div');
-    meta.className = 'row';
-    meta.style.justifyContent = 'space-between';
-    meta.innerHTML = '<span class="chip">Pregunta ' + (qi+1) + ' de 10</span><span class="chip" id="qTime">20 s</span>';
-    var q = document.createElement('p'); q.style.marginTop = '10px'; q.style.fontWeight = '500'; q.textContent = it[0];
-    trivBox.appendChild(meta); trivBox.appendChild(q);
-    var answered = false;
-    it[1].forEach(function(txt, i){
-      var b = document.createElement('button');
-      b.className = 'opt'; b.textContent = txt;
-      b.onclick = function(){ if(answered) return; answered = true; answer(i, it); };
-      trivBox.appendChild(b);
-    });
-    qLeft = 20;
-    qTimer = setInterval(function(){
-      qLeft--;
-      var t = $('qTime');
-      if(t) t.textContent = qLeft + ' s';
-      if(qLeft <= 0){ clearInterval(qTimer); if(!answered){ answered = true; answer(-1, it); } }
-    }, 1000);
-  }
-  function answer(i, it){
-    clearInterval(qTimer);
-    var opts = trivBox.querySelectorAll('.opt');
-    Array.prototype.forEach.call(opts, function(o){ o.disabled = true; });
-    var ok = i === it[2];
-    if(i > -1) opts[i].classList.add(ok ? 'good' : 'bad');
-    if(!ok && i > -1) opts[it[2]].classList.add('good');
-    if(ok) qs++;
-    var f = document.createElement('div');
-    f.className = 'fb ' + (ok ? 'ok' : 'no');
-    f.textContent = (ok ? 'Correcto. ' : (i === -1 ? 'Tiempo agotado. ' : 'No. ')) + it[3];
-    var n = document.createElement('button');
-    n.className = 'pri'; n.textContent = qi === qOrder.length-1 ? 'Ver resultado' : 'Siguiente';
-    n.onclick = function(){ qi++; renderQ(); };
-    trivBox.appendChild(f); trivBox.appendChild(n);
-  }
-
-  /* ---------- simulacro ---------- */
-  var SIM = [
-    {q:'Suena la alarma. Lo primero:', o:['Coger móvil y mochila','Dejar el trabajo en seguro y salir','Terminar la tarea'], a:1, e:'Se apaga lo peligroso y se sale sin recoger pertenencias.'},
-    {q:'Hay humo en el pasillo. Te mueves:', o:['De pie y rápido','Agachado, tapando boca y nariz','Por la ventana'], a:1, e:'El humo sube: agachado se respira mejor y se cierran puertas al pasar.'},
-    {q:'Llegas a la escalera, llena de gente:', o:['Bajas pegado a la derecha sin correr','Empujas para bajar antes','Buscas el ascensor'], a:0, e:'Fila, lado indicado, sin correr ni empujar: se evitan caídas en cadena.'},
-    {q:'El ascensor baja lleno y se para entre plantas:', o:['Forzar las puertas','Pulsar alarma y esperar','Subir por el hueco'], a:1, e:'Se pulsa la alarma, se avisa y se espera sentado sin forzar puertas.'},
-    {q:'Ya fuera, en el punto de reunión:', o:['Vuelves a por tu chaqueta','Te vas a casa','Se pasa lista y nadie entra sin autorización'], a:2, e:'El recuento confirma que no queda nadie dentro.'},
-    {q:'Un compañero se marea por el humo:', o:['Lo sientas al sol','Lo llevas a zona limpia, aflojas ropa y avisas','Le das agua tumbado'], a:1, e:'Aire limpio, ropa floja, control de consciencia y aviso sanitario.'}
-  ];
-  var si = 0, ss = 0, simBox = $('simBox');
-  function renderS(){
-    simBox.innerHTML = '';
-    if(si >= SIM.length){
-      if(ss > DB.simBest) DB.simBest = ss;
-      refresh();
-      simBox.innerHTML = '<p><strong>Evacuación terminada: ' + ss + ' de 6 decisiones correctas.</strong></p>';
-      var b = document.createElement('button');
-      b.className = 'pri'; b.textContent = 'Repetir';
-      b.onclick = function(){ si = 0; ss = 0; renderS(); };
-      simBox.appendChild(b);
-      return;
-    }
-    var it = SIM[si];
-    var h = document.createElement('span'); h.className = 'chip'; h.textContent = 'Paso ' + (si+1) + ' de 6';
-    var q = document.createElement('p'); q.style.marginTop = '10px'; q.style.fontWeight = '500'; q.textContent = it.q;
-    simBox.appendChild(h); simBox.appendChild(q);
-    it.o.forEach(function(txt, i){
-      var b = document.createElement('button');
-      b.className = 'opt'; b.textContent = txt;
-      b.onclick = function(){
-        Array.prototype.forEach.call(simBox.querySelectorAll('.opt'), function(o){ o.disabled = true; });
-        var ok = i === it.a;
-        b.classList.add(ok ? 'good' : 'bad');
-        if(!ok) simBox.querySelectorAll('.opt')[it.a].classList.add('good');
-        if(ok) ss++;
-        var f = document.createElement('div'); f.className = 'fb ' + (ok?'ok':'no'); f.textContent = it.e;
-        var n = document.createElement('button'); n.className = 'pri'; n.textContent = 'Continuar';
-        n.onclick = function(){ si++; renderS(); };
-        simBox.appendChild(f); simBox.appendChild(n);
-      };
-      simBox.appendChild(b);
-    });
-  }
-
-  /* ---------- guía ---------- */
-  var GUIA = [
-    {tipo:'puesto', n:'Técnico de sistemas', r:['Sedestación prolongada y fatiga visual','Cableado y regletas en el paso','Ruido y frío en CPD','Carga de equipos'], m:['Silla y pantalla regulables, pausas de 5 min por hora','Canaletas y peines','Protección auditiva y guantes en CPD','Carro o mochila, carga simétrica']},
-    {tipo:'puesto', n:'Montador de redes', r:['Trabajo en altura','Cortes con herramienta','Riesgo eléctrico en armarios','Posturas forzadas'], m:['Arnés y línea de vida desde 2 m, escalera bloqueada','Guantes y gafas, herramienta revisada','Verificar ausencia de tensión y bloquear','Planificar y hacer pausas']},
-    {tipo:'puesto', n:'Cableado estructurado', r:['Caídas por cables y escaleras','Cortes con cuchilla y fibra en los ojos','Contacto eléctrico en falso techo','Sobreesfuerzo al tirar de mazos'], m:['Orden, pasacables y huecos señalizados','Guantes anticorte y gafas; no soplar la fibra','Cortar tensión y comprobar con polímetro','Tirar por tramos y con ayuda']},
-    {tipo:'ficha', n:'Amoladora angular', r:['Proyección de fragmentos','Corte','Ruido','Vibración'], m:['Gafas y pantalla facial','Guantes','Protección auditiva','Disco adecuado sin grietas y resguardo puesto']},
-    {tipo:'ficha', n:'Taladro percutor', r:['Proyección de polvo','Contacto eléctrico','Perforar instalación oculta'], m:['Gafas y mascarilla','Cable y enchufe revisados','Detector de metales antes de perforar']},
-    {tipo:'ficha', n:'Limpiador desengrasante', r:['Salpicaduras en ojos y piel','Vapores','Mezclas incompatibles'], m:['Guantes de nitrilo y gafas','Ventilación','No mezclar con lejía y leer la ficha de datos de seguridad']},
-    {tipo:'ficha', n:'Escalera de tijera', r:['Caída en altura','Vuelco','Pellizcos al plegar'], m:['Bloqueo de frenos y revisión previa','No pasar del penúltimo peldaño ni trabajar a horcajadas','Guantes al manipular']},
-    {tipo:'glos', n:'Peligro', d:'Fuente con potencial de causar daño.'},
-    {tipo:'glos', n:'Riesgo', d:'Probabilidad de que el peligro se materialice por su gravedad.'},
-    {tipo:'glos', n:'EPI', d:'Equipo de protección individual: casco, guantes, gafas, arnés.'},
-    {tipo:'glos', n:'Evaluación de riesgos', d:'Identificar peligros y decidir medidas antes de empezar.'},
-    {tipo:'glos', n:'Accidente in itinere', d:'El ocurrido en el trayecto habitual de casa al trabajo.'},
-    {tipo:'glos', n:'Punto de reunión', d:'Lugar seguro donde se pasa lista tras evacuar.'},
-    {tipo:'glos', n:'Ficha de datos de seguridad', d:'Documento obligatorio con peligros y primeros auxilios de un producto químico.'}
-  ];
-  function renderGuia(filtro){
-    var box = $('guiaBox');
-    box.innerHTML = '';
-    var f = (filtro||'').toLowerCase();
-    var list = GUIA.filter(function(g){
-      return !f || (g.n + ' ' + (g.d||'') + ' ' + (g.r||[]).join(' ') + ' ' + (g.m||[]).join(' ')).toLowerCase().indexOf(f) > -1;
-    });
-    if(!list.length){ box.innerHTML = '<p class="muted">Sin resultados para «' + filtro + '».</p>'; return; }
-    list.forEach(function(g){
-      var d = document.createElement('div');
-      d.className = 'card';
-      var p = document.createElement('p');
-      p.style.fontWeight = '500'; p.style.margin = '0 0 4px'; p.textContent = g.n;
-      d.appendChild(p);
-      if(g.tipo === 'glos'){
-        var t = document.createElement('p'); t.className = 'muted'; t.textContent = g.d; d.appendChild(t);
-      } else {
-        var pill = document.createElement('span');
-        pill.className = 'pill'; pill.textContent = g.tipo === 'puesto' ? 'puesto' : 'ficha de herramienta';
-        d.appendChild(pill);
-        var a = document.createElement('p'); a.className = 'grp'; a.textContent = 'Riesgos';
-        var u1 = document.createElement('ul');
-        g.r.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; u1.appendChild(li); });
-        var b = document.createElement('p'); b.className = 'grp'; b.textContent = 'Medidas';
-        var u2 = document.createElement('ul');
-        g.m.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; u2.appendChild(li); });
-        d.appendChild(a); d.appendChild(u1); d.appendChild(b); d.appendChild(u2);
-      }
-      box.appendChild(d);
-    });
-  }
-  $('busca').oninput = function(){ renderGuia(this.value); };
-
-  /* ---------- rcp ---------- */
-  var RCP = [
-    'Comprueba consciencia: habla y sacude los hombros.',
-    'Pide ayuda y que alguien llame al 112 con un desfibrilador.',
-    'Abre la vía aérea y observa si respira 10 segundos.',
-    'Si no respira: 30 compresiones en el centro del pecho, 5-6 cm, 110 por minuto.',
-    'Dos ventilaciones y repetir ciclos 30:2.',
-    'No parar hasta que llegue la ambulancia o el DESA indique.'
-  ];
-  var built = false;
-  function buildRcp(){
-    if(built) return; built = true;
-    var box = $('rcpBox');
-    var ol = document.createElement('ol');
-    RCP.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
-    box.appendChild(ol);
-    var n = document.createElement('p');
-    n.className = 'muted';
-    n.textContent = 'Si hay dos reanimadores, se alterna cada dos minutos. Con DESA disponible, encender y seguir sus instrucciones.';
-    box.appendChild(n);
-  }
-  var ctx = null, metro = null, beats = 0;
-  $('btnMetro').onclick = function(){
-    if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
-    beats = 0; $('btnMetro').disabled = true; $('btnMetroStop').disabled = false;
-    metro = setInterval(function(){
-      beats++;
-      $('beatCount').textContent = beats + ' compresiones · ' + (Math.floor(beats/30) >= 1 ? 'ciclo de 30 completado' : 'ciclo en curso');
-      $('beat').classList.add('on');
-      setTimeout(function(){ $('beat').classList.remove('on'); }, 90);
-      if(ctx){
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.value = 880; g.gain.value = .08;
-        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .05);
-      }
-    }, 545);
-  };
-  $('btnMetroStop').onclick = function(){
-    clearInterval(metro); $('btnMetro').disabled = false; $('btnMetroStop').disabled = true;
-  };
-
-  /* ---------- informe ---------- */
-  function buildInf(){
-    var total = pct();
-    $('infBox').innerHTML = '<ul>' +
-      '<li>Riesgos detectados en inspección: ' + DB.found.length + '/10</li>' +
-      '<li>Checklist del turno: ' + countChk() + '/12</li>' +
-      '<li>Mejor resultado en trivial: ' + DB.trivBest + '/10</li>' +
-      '<li>Mejor resultado en simulacro: ' + DB.simBest + '/6</li>' +
-      '<li>Turnos cerrados registrados: ' + DB.hist.length + '</li>' +
-      '<li>Progreso global: ' + total + ' %</li></ul>' +
-      '<p class="muted">' + (total >= 80 ? 'Nivel alto: el equipo puede usar el puesto con supervisión.' : total >= 50 ? 'Nivel medio: repasar los módulos pendientes antes de la práctica.' : 'Nivel inicial: completar la inspección y el checklist.') + '</p>';
-  }
-  $('btnInfCopy').onclick = function(){
-    var t = 'INFORME PRL · ' + today() + '\nRiesgos: ' + DB.found.length + '/10\nChecklist: ' + countChk() + '/12\nTrivial: ' + DB.trivBest + '/10\nSimulacro: ' + DB.simBest + '/6\nProgreso: ' + pct() + ' %\n';
-    $('infOut').value = t;
-    $('infOut').focus(); $('infOut').select();
-    try{ document.execCommand('copy'); }catch(e){}
-  };
-  $('btnInfPrint').onclick = function(){ try{ window.print(); }catch(e){} };
-
-  /* ---------- bitácora ---------- */
-  var bList = $('bList');
-  function renderB(){
-    bList.innerHTML = '';
-    if(!DB.bit.length){ bList.innerHTML = '<p class="muted">Sin entradas todavía.</p>'; return; }
-    DB.bit.forEach(function(en, i){
-      var d = document.createElement('div');
-      d.className = 'card';
-      d.innerHTML = '<p style="font-weight:500;margin:0 0 4px">' + esc(en.who) + '</p>' +
-        '<p class="grp">Petición</p><p>' + esc(en.ask) + '</p>' +
-        '<p class="grp">Respuesta</p><p>' + esc(en.got) + '</p>' +
-        '<p class="grp">Cambio propio</p><p>' + esc(en.chg) + '</p>';
-      var del = document.createElement('button');
-      del.className = 'ghost sm'; del.textContent = 'Borrar';
-      del.onclick = function(){ DB.bit.splice(i,1); save(); renderB(); };
-      d.appendChild(del);
-      bList.appendChild(d);
-    });
-  }
-  function esc(s){ return String(s||'').replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
-  $('bAdd').onclick = function(){
-    var w = $('bWho').value.trim(), a = $('bAsk').value.trim(), g = $('bGot').value.trim(), c = $('bChg').value.trim();
-    if(!w || !a || !c){ $('bWho').focus(); return; }
-    DB.bit.push({who:w, ask:a, got:g, chg:c});
-    ['bWho','bAsk','bGot','bChg'].forEach(function(id){ $(id).value = ''; });
-    save(); renderB();
-  };
-  $('bExport').onclick = function(){
-    var out = 'BITÁCORA PRL\n\n';
-    DB.bit.forEach(function(en, i){
-      out += (i+1) + '. ' + en.who + '\nPetición: ' + en.ask + '\nRespuesta: ' + en.got + '\nCambio propio: ' + en.chg + '\n\n';
-    });
-    $('bOut').value = out;
-  };
-  $('bJson').onclick = function(){
-    $('bOut').value = JSON.stringify({bitacora: DB.bit, resultados: {riesgos: DB.found.length, trivial: DB.trivBest, simulacro: DB.simBest}}, null, 2);
-  };
-
-  /* ---------- arranque ---------- */
-  paintDet(); renderGuia(''); renderS(); newRound(); renderB(); refresh();
-  if(!DB.found.length && !DB.bit.length) go('panel');
-})();
-</script></div><style>:root, html, body { height: auto !important; max-height: 5000px !important; overflow-x: hidden !important; overflow-y: auto !important; background: transparent !important; } html { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; } </style><script>(function() {var lastHeight = 0;var debounceTimer = null;function reportHeight() {var rect = document.body.getBoundingClientRect();var h = Math.ceil(rect.height);if (h !== lastHeight && h > 0) {lastHeight = h;window.parent.postMessage({ type: "html-sandbox-height", height: h }, "*");}}new ResizeObserver(function() {clearTimeout(debounceTimer);debounceTimer = setTimeout(reportHeight, 100);}).observe(document.body);window.addEventListener("load", function() {window.parent.postMessage({ type: "html-sandbox-ready" }, "*");});document.fonts && document.fonts.ready.then(function() {reportHeight();});})();</script></body></html>
+<script defer src="js/datos.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>

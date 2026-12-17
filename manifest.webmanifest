@@ -1,0 +1,9 @@
+{
+  "name": "PRL taller",
+  "short_name": "PRL",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#d97706",
+  "icons": [{ "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png" }]
+}
